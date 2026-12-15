@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PROJECT SUNTIK — Layanan Sosmed No Drop Permanen</title>
+<meta name="description" content="Layanan sosial media otomatis. Semua layanan No Drop / Permanen.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
+<meta name="theme-color" content="#0f3fb8">
+<script>try{var t=localStorage.getItem("suntik_theme")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body class="guest">
+<aside id="sidebar"><a class="side-logo" href="#/dashboard" aria-label="PROJECT SUNTIK"><span class="logo">S</span></a><div id="side-menu"></div></aside>
+<div id="side-scrim"></div>
+<div id="content">
+  <header class="topbar">
+    <a class="top-logo" href="#/dashboard" aria-label="PROJECT SUNTIK"><span class="logo">S</span></a>
+    <button id="burger" aria-label="Menu"></button>
+    <a class="brand guest-only" href="#/"><span class="logo">S</span> PROJECT SUNTIK</a>
+    <nav id="guest-nav" class="guest-only"></nav>
+    <div id="top-right"></div>
+  </header>
+  <main id="view"></main>
+  <footer><p>© <span id="year"></span> PROJECT SUNTIK. Hanya layanan dengan jaminan No Drop / Permanen yang tampil di katalog.</p></footer>
+</div>
+
+<div id="toasts" aria-live="polite"></div>
+<nav id="dock" aria-label="Navigasi cepat"></nav>
+<div id="wa" hidden><span class="wa-bubble">Ada yang bisa kami bantu?</span><a class="wa-btn" id="wa-link" target="_blank" rel="noopener" aria-label="WhatsApp">✆</a></div>
+
+<dialog id="auth-dialog">
+  <div class="auth-wrap">
+    <aside class="auth-side">
+      <div class="auth-brand"><span class="logo">S</span><b>PROJECT SUNTIK</b></div>
+      <h3>Pusat SMM Panel Indonesia <em>Tanpa Drop</em></h3>
+      <ul class="auth-pts"><li>Order otomatis 24 jam</li><li>100% layanan No Drop / Permanen</li><li>Refund otomatis bila gagal</li></ul>
+      <i class="auth-orb"></i>
+    </aside>
+    <div class="auth-main">
+      <div class="tabs"><button data-tab="login" class="active">Masuk</button><button data-tab="register">Daftar</button></div>
+      <form id="login-form" class="stack">
+        <div class="auth-h"><h2>Selamat datang kembali 👋</h2><p>Masuk untuk lanjut memesan layanan.</p></div>
+        <label class="fld"><span class="fl">Email</span><span class="fi"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></svg><input name="email" type="email" placeholder="nama@email.com" required autocomplete="email"></span></label>
+        <label class="fld"><span class="fl">Password</span><span class="fi"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="3"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><input name="password" type="password" placeholder="Masukkan password" required autocomplete="current-password"><button type="button" class="eye" data-eye aria-label="Tampilkan password"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button></span></label>
+        <button class="btn primary auth-go">Masuk</button>
+        <p class="auth-sw">Belum punya akun? <a href="#" data-go="register">Daftar gratis</a></p>
+      </form>
+      <form id="register-form" class="stack" hidden>
+        <div class="auth-h"><h2>Buat akun gratis ✨</h2><p>Cuma butuh beberapa detik untuk mulai.</p></div>
+        <label class="fld"><span class="fl">Nama</span><span class="fi"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 20c1-4 4-6 8-6s7 2 8 6"/></svg><input name="name" type="text" placeholder="Nama kamu" required minlength="2" autocomplete="name"></span></label>
+        <label class="fld"><span class="fl">Email</span><span class="fi"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></svg><input name="email" type="email" placeholder="nama@email.com" required autocomplete="email"></span></label>
+        <label class="fld"><span class="fl">Password</span><span class="fi"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="3"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><input name="password" type="password" placeholder="Min. 10 karakter" required minlength="10" autocomplete="new-password"><button type="button" class="eye" data-eye aria-label="Tampilkan password"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button></span></label>
+        <label class="fld"><span class="fl">Kode referral <small>(opsional)</small></span><span class="fi"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M5 12v8h14v-8M12 8v12M12 8c-2 0-4-1-4-3s3-2 4 3c1-5 4-5 4-3s-2 3-4 3"/></svg><input name="referralCode" type="text" placeholder="Punya kode dari teman?" ></span></label>
+        <button class="btn primary auth-go">Buat Akun</button>
+        <p class="auth-sw">Sudah punya akun? <a href="#" data-go="login">Masuk</a></p>
+      </form>
+      <p id="auth-message" class="msg" role="status"></p>
+    </div>
+  </div>
+  <button class="close" data-close aria-label="Tutup">×</button>
+</dialog>
+<script src="app.js"></script>
+</body>
+</html>

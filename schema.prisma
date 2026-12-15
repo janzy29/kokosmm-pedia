@@ -1,0 +1,176 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum UserRole { CUSTOMER ADMIN OWNER }
+enum OrderStatus { PENDING PROCESSING COMPLETED PARTIAL CANCELED FAILED }
+enum LedgerType { DEPOSIT ORDER REFUND ADJUSTMENT REFERRAL }
+enum DepositStatus { PENDING PAID REJECTED EXPIRED }
+enum DepositMethod { MANUAL AUTO }
+enum TicketStatus { OPEN ANSWERED CLOSED }
+
+model User {
+  id                 String        @id @default(cuid())
+  name               String
+  email              String        @unique
+  passwordHash       String
+  role               UserRole      @default(CUSTOMER)
+  balance            Decimal       @default(0) @db.Decimal(18, 2)
+  isActive           Boolean       @default(true)
+  referralCode       String        @unique @default(cuid())
+  referredById       String?
+  referredBy         User?         @relation("Referral", fields: [referredById], references: [id])
+  referrals          User[]        @relation("Referral")
+  telegramId         String?       @unique
+  telegramLinkCode   String?
+  telegramLinkExpiry DateTime?
+  apiKeyHash         String?       @unique
+  apiKeyPrefix       String?
+  apiKeyCreatedAt    DateTime?
+  webhookUrl         String?
+  webhookSecret      String?
+  createdAt          DateTime      @default(now())
+  updatedAt          DateTime      @updatedAt
+  orders             Order[]
+  ledger             LedgerEntry[]
+  deposits           Deposit[]
+  tickets            Ticket[]
+}
+
+model Category {
+  id        String    @id @default(cuid())
+  name      String    @unique
+  icon      String    @default("")
+  sortOrder Int       @default(100)
+  isActive  Boolean   @default(true)
+  services  Service[]
+}
+
+model Provider {
+  id             String    @id @default(cuid())
+  name           String    @unique
+  apiUrl         String
+  apiKey         String
+  markupPercent  Decimal   @default(30) @db.Decimal(8, 2)
+  rateMultiplier Decimal   @default(1) @db.Decimal(18, 4)
+  isActive       Boolean   @default(true)
+  lastSyncAt     DateTime?
+  createdAt      DateTime  @default(now())
+  services       Service[]
+}
+
+model Service {
+  id                String    @id @default(cuid())
+  code              Int       @unique @default(autoincrement())
+  name              String
+  category          String
+  categoryId        String?
+  categoryRef       Category? @relation(fields: [categoryId], references: [id])
+  description       String    @default("")
+  pricePer1000      Decimal   @db.Decimal(18, 4)
+  priceLocked       Boolean   @default(false)
+  minQuantity       Int
+  maxQuantity       Int
+  isActive          Boolean   @default(true)
+  providerCode      String?
+  providerId        String?
+  provider          Provider? @relation(fields: [providerId], references: [id])
+  providerServiceId String?
+  providerRate      Decimal?  @db.Decimal(18, 4)
+  noDropVerified    Boolean   @default(false)
+  noDropSource      String?
+  noDropNote        String?
+  createdAt         DateTime  @default(now())
+  updatedAt         DateTime  @updatedAt
+  orders            Order[]
+
+  @@unique([providerId, providerServiceId])
+}
+
+model Order {
+  id              String      @id @default(cuid())
+  code            Int         @unique @default(autoincrement())
+  userId          String
+  serviceId       String
+  targetUrl       String
+  quantity        Int
+  charge          Decimal     @db.Decimal(18, 2)
+  status          OrderStatus @default(PENDING)
+  providerOrderId String?
+  idempotencyKey  String      @unique
+  errorMessage    String?
+  remains         Int?
+  refundedAt      DateTime?
+  lastSyncedAt    DateTime?
+  createdAt       DateTime    @default(now())
+  updatedAt       DateTime    @updatedAt
+  user            User        @relation(fields: [userId], references: [id])
+  service         Service     @relation(fields: [serviceId], references: [id])
+
+  @@index([status])
+}
+
+model LedgerEntry {
+  id          String     @id @default(cuid())
+  userId      String
+  type        LedgerType
+  amount      Decimal    @db.Decimal(18, 2)
+  reference   String     @unique
+  description String
+  createdAt   DateTime   @default(now())
+  user        User       @relation(fields: [userId], references: [id])
+}
+
+model Deposit {
+  id             String        @id @default(cuid())
+  userId         String
+  user           User          @relation(fields: [userId], references: [id])
+  amount         Decimal       @db.Decimal(18, 2)
+  method         DepositMethod @default(MANUAL)
+  status         DepositStatus @default(PENDING)
+  paymentRef     String?       @unique
+  note           String        @default("")
+  approvedById   String?
+  paidAt         DateTime?
+  expiresAt      DateTime?
+  paymentTxnId   String?       @unique
+  paymentUrl     String?
+  paymentMethod  String?
+  paymentTotal   Decimal?      @db.Decimal(18, 2)
+  idempotencyKey String        @unique
+  createdAt      DateTime      @default(now())
+  updatedAt      DateTime      @updatedAt
+}
+
+model Ticket {
+  id        String          @id @default(cuid())
+  userId    String
+  user      User            @relation(fields: [userId], references: [id])
+  subject   String
+  status    TicketStatus    @default(OPEN)
+  createdAt DateTime        @default(now())
+  updatedAt DateTime        @updatedAt
+  messages  TicketMessage[]
+}
+
+model TicketMessage {
+  id        String   @id @default(cuid())
+  ticketId  String
+  ticket    Ticket   @relation(fields: [ticketId], references: [id], onDelete: Cascade)
+  userId    String
+  isStaff   Boolean  @default(false)
+  body      String
+  createdAt DateTime @default(now())
+}
+
+
+model AppSetting {
+  key       String   @id
+  value     Json
+  updatedAt DateTime @updatedAt
+}

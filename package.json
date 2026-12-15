@@ -1,0 +1,29 @@
+{
+  "name": "project-suntik",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Website SMM marketing services with Telegram operations bot",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "postinstall": "prisma generate --schema=schema.prisma",
+    "db:push": "prisma db push --schema=schema.prisma",
+    "seed": "node seed.js"
+  },
+  "dependencies": {
+    "@prisma/client": "^6.19.0",
+    "bcryptjs": "^3.0.2",
+    "cors": "^2.8.5",
+    "dotenv": "^16.6.1",
+    "express": "^5.1.0",
+    "express-rate-limit": "^8.2.1",
+    "helmet": "^8.1.0",
+    "jsonwebtoken": "^9.0.2",
+    "node-telegram-bot-api": "^0.66.0",
+    "zod": "^4.1.12",
+    "prisma": "^6.19.0"
+  },
+  "engines": {
+    "node": "20.x"
+  }
+}
